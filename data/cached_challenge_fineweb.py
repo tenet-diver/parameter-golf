@@ -8,7 +8,8 @@ from huggingface_hub import hf_hub_download
 
 
 REPO_ID = os.environ.get("MATCHED_FINEWEB_REPO_ID", "willdepueoai/parameter-golf")
-REMOTE_ROOT_PREFIX = os.environ.get("MATCHED_FINEWEB_REMOTE_ROOT_PREFIX", "datasets")
+# A repo-root export must still produce relative download paths.
+REMOTE_ROOT_PREFIX = os.environ.get("MATCHED_FINEWEB_REMOTE_ROOT_PREFIX", "datasets").strip("/") or "."
 ROOT = Path(__file__).resolve().parent
 DATASETS_DIR = ROOT / "datasets"
 TOKENIZERS_DIR = ROOT / "tokenizers"
@@ -23,7 +24,7 @@ def dataset_dir_for_variant(name: str) -> str:
 
 def local_path_for_remote(relative_path: str) -> Path:
     remote_path = Path(relative_path)
-    if REMOTE_ROOT_PREFIX and remote_path.parts[:1] == (REMOTE_ROOT_PREFIX,):
+    if remote_path.is_relative_to(REMOTE_ROOT_PREFIX):
         remote_path = remote_path.relative_to(REMOTE_ROOT_PREFIX)
     if remote_path.parts[:1] == ("datasets",):
         return DATASETS_DIR.joinpath(*remote_path.parts[1:])

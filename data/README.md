@@ -38,6 +38,8 @@ Validation is always downloaded in full from the fixed `fineweb_val_*` split. Tr
 
 The default published repo is `willdepueoai/parameter-golf`, with the export rooted under the repo subdirectory `datasets/`.
 
+Set `MATCHED_FINEWEB_REMOTE_ROOT_PREFIX` to a nested folder such as `runs/april`, or to an empty string for exports at the repository root. This setting only selects the remote directory. The downloaded manifest stays at `data/manifest.json`, with shards under `data/datasets/` and tokenizer files under `data/tokenizers/`.
+
 ## Rebuilding Tokenizers From Published Docs
 
 To retrain a tokenizer or re-export shards from exactly the same selected documents, run the standalone retokenizer against the published docs cache:
